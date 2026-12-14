@@ -1,45 +1,11 @@
 {
-  "__inputs": [
-    {
-      "name": null,
-      "label": null,
-      "description": "",
-      "type": "datasource",
-      "pluginId": "postgres",
-      "pluginName": "PostgreSQL"
-    }
-  ],
-  "__requires": [
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "6.7.4"
-    },
-    {
-      "type": "datasource",
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "version": "1.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "text",
-      "name": "Text",
-      "version": ""
-    }
-  ],
   "annotations": {
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -50,11 +16,8 @@
   },
   "description": "The inventory dashboard displays reports with data for each data center, and for each cluster ( hosts, configured vms, CPU, memory and disk usage )",
   "editable": true,
-  "gnetId": null,
+  "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1593333987818,
-  "links": [],
   "links": [
     {
       "asDropdown": false,
@@ -84,7 +47,9 @@
   "panels": [
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -93,12 +58,22 @@
       },
       "id": 15,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Description",
       "type": "row"
     },
     {
       "content": "\n###### This dashboard displays inventory reports with details for each data center, and for each cluster.\n\n\n",
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 2,
         "w": 24,
@@ -106,10 +81,12 @@
         "y": 1
       },
       "id": 11,
-      "links": [],
       "mode": "markdown",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -135,14 +112,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transparent": true,
       "type": "text"
     },
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -150,12 +126,23 @@
         "y": 3
       },
       "id": 13,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Data Centers Inventory",
       "type": "row"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays for each data center the number of hosts and configured virtual machines.",
       "fontSize": "100%",
       "gridPos": {
@@ -165,8 +152,6 @@
         "y": 4
       },
       "id": 6,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -177,7 +162,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -194,7 +178,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -217,7 +200,6 @@
         {
           "alias": "Data Center",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -237,7 +219,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -254,7 +235,6 @@
         {
           "alias": "Hosts",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -271,7 +251,6 @@
         {
           "alias": "Total Configured VMs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -288,7 +267,6 @@
         {
           "alias": "Running VMs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -305,6 +283,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -331,15 +312,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Data Center Inventory (IN01-1)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays CPU usage and overcommit for each data center. ",
       "fontSize": "100%",
       "gridPos": {
@@ -349,8 +331,6 @@
         "y": 10
       },
       "id": 5,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -361,7 +341,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -378,7 +357,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -401,7 +379,6 @@
         {
           "alias": "Data Center",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -421,7 +398,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -438,7 +414,6 @@
         {
           "alias": "Total Hosts - Number of CPUs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -455,7 +430,6 @@
         {
           "alias": "Total VMs - CPU Cores",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -472,7 +446,6 @@
         {
           "alias": "Running VMS - CPU Cores",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -530,6 +503,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -556,15 +532,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "CPU Usage and Overcommit (IN01-2)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays memory usage and overcommit for each data center. ",
       "fontSize": "100%",
       "gridPos": {
@@ -574,8 +551,6 @@
         "y": 16
       },
       "id": 4,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -586,7 +561,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -603,7 +577,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -626,7 +599,6 @@
         {
           "alias": "Data Center",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -646,7 +618,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -663,7 +634,6 @@
         {
           "alias": "Total Hosts - Memory",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -680,7 +650,6 @@
         {
           "alias": "Total VMs - Memory",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -697,7 +666,6 @@
         {
           "alias": "Running VMs - Memory",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -754,6 +722,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -780,15 +751,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Memory Usage and Overcommit (IN01-3)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays disk usage and overcommit for each data center. ",
       "fontSize": "100%",
       "gridPos": {
@@ -798,8 +770,6 @@
         "y": 22
       },
       "id": 7,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -810,7 +780,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -827,7 +796,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -850,7 +818,6 @@
         {
           "alias": "Data Center",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -870,7 +837,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -887,7 +853,6 @@
         {
           "alias": "Hosts Used Disk Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -904,7 +869,6 @@
         {
           "alias": "Available Disk Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -921,7 +885,6 @@
         {
           "alias": "Total Disk Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -938,7 +901,6 @@
         {
           "alias": "Allocated Disk Size to VMs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -955,7 +917,6 @@
         {
           "alias": "VMs Used Disk Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1012,6 +973,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1038,14 +1002,14 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Disk Usage and Overcommit (IN01-4)",
       "transform": "table",
       "type": "table"
     },
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -1053,12 +1017,23 @@
         "y": 28
       },
       "id": 9,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Clusters Inventory",
       "type": "row"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays for each cluster the number of hosts and configured virtual machines.",
       "fontSize": "100%",
       "gridPos": {
@@ -1068,8 +1043,6 @@
         "y": 29
       },
       "id": 16,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -1080,7 +1053,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1097,7 +1069,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1114,7 +1085,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1137,7 +1107,6 @@
         {
           "alias": "Cluster",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1157,7 +1126,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1174,7 +1142,6 @@
         {
           "alias": "Hosts",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1191,7 +1158,6 @@
         {
           "alias": "Total Configured VMs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1208,7 +1174,6 @@
         {
           "alias": "Running VMs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1225,6 +1190,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1251,15 +1219,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Inventory (IN01-5)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays CPU usage and overcommit for each cluster. ",
       "fontSize": "100%",
       "gridPos": {
@@ -1269,8 +1238,6 @@
         "y": 35
       },
       "id": 17,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -1281,7 +1248,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1298,7 +1264,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1315,7 +1280,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1338,7 +1302,6 @@
         {
           "alias": "Cluster",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1358,7 +1321,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1375,7 +1337,6 @@
         {
           "alias": "Total Hosts - Number of CPUs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1392,7 +1353,6 @@
         {
           "alias": "Total VMs - CPU Cores",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1409,7 +1369,6 @@
         {
           "alias": "Running VMS - CPU Cores",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1467,6 +1426,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1493,15 +1455,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "CPU Usage and Overcommit (IN01-6)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays memory usage and overcommit for each cluster. ",
       "fontSize": "100%",
       "gridPos": {
@@ -1511,8 +1474,6 @@
         "y": 41
       },
       "id": 18,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -1523,7 +1484,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1540,7 +1500,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1557,7 +1516,6 @@
         {
           "alias": "Tag",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1580,7 +1538,6 @@
         {
           "alias": "Cluster",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1600,7 +1557,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1617,7 +1573,6 @@
         {
           "alias": "Total Hosts - Memory",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1634,7 +1589,6 @@
         {
           "alias": "Total VMs - Memory",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1651,7 +1605,6 @@
         {
           "alias": "Running VMs - Memory",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1708,6 +1661,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1734,15 +1690,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Memory Usage and Overcommit (IN01-7)",
       "transform": "table",
       "type": "table"
     }
   ],
-  "schemaVersion": 22,
-  "style": "dark",
+  "refresh": "",
+  "schemaVersion": 42,
   "tags": [
     "Host",
     "VM",
@@ -1758,7 +1712,7 @@
         "current": {
           "selected": false,
           "text": "default",
-          "value": "default"
+          "value": "DS_OVIRT_DWH"
         },
         "hide": 0,
         "includeAll": false,
@@ -1773,13 +1727,13 @@
         "type": "datasource"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT\n    datacenter_name AS __text, \n    datacenter_id AS __value \nFROM v4_5_latest_configuration_datacenters",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Data Center",
         "multi": true,
         "name": "datacenter_id",
@@ -1790,21 +1744,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT var_value\nFROM history_configuration\nWHERE var_name = 'EngineFQDN'",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "EngineFQDN",
         "options": [],
@@ -1814,21 +1765,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT COUNT (datacenter_id)\nFROM v4_5_latest_configuration_datacenters\nWHERE datacenter_id IN ($datacenter_id)",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "count_datacenter_id_url",
         "options": [],
@@ -1838,21 +1786,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT COUNT (cluster_id)\nFROM v4_5_latest_configuration_clusters\nWHERE datacenter_id IN ($datacenter_id)",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "count_cluster_id_url",
         "options": [],
@@ -1862,21 +1807,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT \n    CASE\n        WHEN $count_datacenter_id_url = 1\n            THEN '-storage;name=' || datacenter_name\n        ELSE NULL\n    END\nFROM v4_5_latest_configuration_datacenters\nWHERE datacenter_id IN ($datacenter_id) \t    ",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "datacenter_name_url",
         "options": [],
@@ -1886,21 +1828,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT \n    CASE\n        WHEN $count_cluster_id_url = 1\n            THEN '-general;name=' || cluster_name\n        ELSE NULL\n    END\nFROM v4_5_latest_configuration_clusters\nWHERE datacenter_id IN ($datacenter_id) \t",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "cluster_name_url",
         "options": [],
@@ -1910,7 +1849,6 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
@@ -1934,24 +1872,11 @@
       "1h",
       "2h",
       "1d"
-    ],
-    "time_options": [
-      "5m",
-      "15m",
-      "1h",
-      "6h",
-      "12h",
-      "24h",
-      "2d",
-      "7d",
-      "30d"
     ]
   },
   "timezone": "",
   "title": "01 Inventory Dashboard",
-  "uid": "InventoryDashboard",
-  "variables": {
-    "list": []
-  },
-  "version": 1
+  "weekStart": "",
+  "id": null,
+  "uid": "InventoryDashboard"
 }

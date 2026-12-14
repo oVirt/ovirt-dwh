@@ -1,57 +1,11 @@
 {
-  "__inputs": [
-    {
-      "name": null,
-      "label": null,
-      "description": "",
-      "type": "datasource",
-      "pluginId": "postgres",
-      "pluginName": "PostgreSQL"
-    }
-  ],
-  "__requires": [
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "6.7.4"
-    },
-    {
-      "type": "panel",
-      "id": "graph",
-      "name": "Graph",
-      "version": ""
-    },
-    {
-      "type": "datasource",
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "version": "1.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "singlestat",
-      "name": "Singlestat",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "text",
-      "name": "Text",
-      "version": ""
-    }
-  ],
   "annotations": {
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -62,11 +16,8 @@
   },
   "description": "The cluster dashboard displays the latest configurations, resources status and usages percent of the clusters entities.",
   "editable": true,
-  "gnetId": null,
+  "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1589472284614,
-  "links": [],
   "links": [
     {
       "asDropdown": false,
@@ -83,7 +34,9 @@
   ],
   "panels": [
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -91,12 +44,22 @@
         "y": 0
       },
       "id": 36,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Description",
       "type": "row"
     },
     {
       "content": "\n###### The cluster dashboard displays the latest configurations, resources status and usage percent of the clusters entities.\n\n\n",
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 2,
         "w": 24,
@@ -104,10 +67,12 @@
         "y": 1
       },
       "id": 32,
-      "links": [],
       "mode": "markdown",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -133,15 +98,14 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transparent": true,
       "type": "text"
     },
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -150,11 +114,19 @@
       },
       "id": 34,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Reports",
       "type": "row"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorPrefix": false,
       "colorValue": true,
@@ -163,7 +135,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 0,
       "description": "Number of hosts in the cluster.",
       "format": "none",
@@ -181,8 +155,6 @@
         "y": 4
       },
       "id": 2,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -196,7 +168,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -217,6 +188,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -244,10 +218,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Number of Hosts (EX03-1)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -259,7 +231,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorPrefix": false,
       "colorValue": true,
@@ -268,7 +240,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 0,
       "description": "Number of virtual machines in the cluster.",
       "format": "none",
@@ -286,8 +260,6 @@
         "y": 4
       },
       "id": 3,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -301,7 +273,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -322,6 +293,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -349,10 +323,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Number of Virtual Machines (EX03-2)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -364,7 +336,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -372,7 +344,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#299c46"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Average uptime percent for the hosts in the specific cluster.",
       "format": "percent",
@@ -390,8 +364,6 @@
         "y": 4
       },
       "id": 9,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -405,7 +377,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.2.2",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -427,6 +398,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -454,10 +428,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Host Uptime (EX03-3)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -469,7 +441,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -477,7 +449,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Average percentage of CPU usage for all hosts in the selected cluster.",
       "format": "percent",
@@ -495,8 +469,6 @@
         "y": 4
       },
       "id": 7,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -510,7 +482,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.2.2",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -532,6 +503,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -559,10 +533,8 @@
         }
       ],
       "thresholds": "60,80",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Host CPU Usage (EX03-4)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -574,7 +546,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -582,7 +554,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Average percentage of memory usage for all hosts in the selected cluster.",
       "format": "percent",
@@ -600,8 +574,6 @@
         "y": 4
       },
       "id": 38,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -615,7 +587,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -636,6 +607,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -663,10 +637,8 @@
         }
       ],
       "thresholds": "60,80",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Host Memory Usage (EX03-5)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -678,7 +650,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -686,7 +658,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#299c46"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Uptime percent of high availability virtual machines.",
       "format": "percent",
@@ -704,8 +678,6 @@
         "y": 4
       },
       "id": 5,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -719,7 +691,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -740,6 +711,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -767,10 +741,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster High Availability Virtual Machine Uptime (EX03-6)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -782,8 +754,11 @@
       "valueName": "avg"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average CPU and memory peaks per host for the specific cluster.",
       "fontSize": "100%",
       "gridPos": {
@@ -793,8 +768,6 @@
         "y": 8
       },
       "id": 11,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -805,7 +778,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -822,7 +794,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -839,7 +810,6 @@
         {
           "alias": "Host Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -859,7 +829,6 @@
         {
           "alias": "Avg. CPU Peak",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -876,7 +845,6 @@
         {
           "alias": "Avg. Memory Peak",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -893,6 +861,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -919,15 +890,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Summary of Host Resource Peaks (EX03-7)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "CPU and memory usage for the top 5 busiest hosts.",
       "fontSize": "100%",
       "gridPos": {
@@ -937,8 +909,6 @@
         "y": 8
       },
       "id": 13,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -949,7 +919,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -966,7 +935,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -983,7 +951,6 @@
         {
           "alias": "Host Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1003,7 +970,6 @@
         {
           "alias": "Avg. CPU Usage",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1020,7 +986,6 @@
         {
           "alias": "Max CPU Usage",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1037,7 +1002,6 @@
         {
           "alias": "Avg. Memory Usage",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1054,7 +1018,6 @@
         {
           "alias": "Max Memory Usage",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1071,6 +1034,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1097,18 +1063,19 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Top 5 Busiest Hosts (EX03-8)",
       "transform": "table",
       "type": "table"
     },
     {
       "aliasColors": {},
+      "autoMigrateFrom": "graph",
       "bars": true,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average number of CPU's for the active hosts and virtual machines in the specific cluster.",
       "fill": 1,
       "fillGradient": 0,
@@ -1131,7 +1098,6 @@
       },
       "lines": false,
       "linewidth": 1,
-      "links": [],
       "nullPointMode": "null",
       "options": {
         "dataLinks": []
@@ -1146,6 +1112,9 @@
       "steppedLine": false,
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -1172,6 +1141,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -1199,20 +1171,16 @@
         }
       ],
       "thresholds": [],
-      "timeFrom": null,
       "timeRegions": [],
-      "timeShift": null,
       "title": "Cluster Virtual Machine CPU Overcommit (EX03-9)",
       "tooltip": {
         "shared": false,
         "sort": 0,
         "value_type": "individual"
       },
-      "type": "graph",
+      "type": "barchart",
       "xaxis": {
-        "buckets": null,
         "mode": "series",
-        "name": null,
         "show": true,
         "values": [
           "total"
@@ -1222,32 +1190,28 @@
         {
           "decimals": 1,
           "format": "none",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         },
         {
           "format": "short",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": false
         }
       ],
       "yaxis": {
-        "align": false,
-        "alignLevel": null
+        "align": false
       }
     },
     {
       "aliasColors": {},
+      "autoMigrateFrom": "graph",
       "bars": true,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average memory for the active hosts and virtual machines in the specific cluster.",
       "fill": 1,
       "fillGradient": 0,
@@ -1270,7 +1234,6 @@
       },
       "lines": false,
       "linewidth": 1,
-      "links": [],
       "nullPointMode": "null",
       "options": {
         "dataLinks": []
@@ -1285,6 +1248,9 @@
       "steppedLine": false,
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -1311,6 +1277,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "hide": false,
@@ -1339,20 +1308,16 @@
         }
       ],
       "thresholds": [],
-      "timeFrom": null,
       "timeRegions": [],
-      "timeShift": null,
       "title": "Cluster Virtual Machine Memory Overcommit (EX03-10)",
       "tooltip": {
         "shared": false,
         "sort": 0,
         "value_type": "individual"
       },
-      "type": "graph",
+      "type": "barchart",
       "xaxis": {
-        "buckets": null,
         "mode": "series",
-        "name": null,
         "show": true,
         "values": [
           "total"
@@ -1364,27 +1329,24 @@
           "format": "decgbytes",
           "label": "",
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         },
         {
           "format": "short",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": false
         }
       ],
       "yaxis": {
-        "align": false,
-        "alignLevel": null
+        "align": false
       }
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays the total uptime and planned downtime percentage for the 5 high availability virtual machines that have the lowest uptime.",
       "fontSize": "100%",
       "gridPos": {
@@ -1394,8 +1356,6 @@
         "y": 20
       },
       "id": 28,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -1406,7 +1366,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1423,7 +1382,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1440,7 +1398,6 @@
         {
           "alias": "VM Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1460,7 +1417,6 @@
         {
           "alias": "Uptime",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1477,7 +1433,6 @@
         {
           "alias": "Planned Downtime",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1494,6 +1449,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1520,15 +1478,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Top Five High Availability Virtual Machines Downtime (EX03-11)",
       "transform": "table",
       "type": "table"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays the total uptime and planned and unplanned downtime percentage for the 5 hosts that have the lowest uptime.",
       "fontSize": "100%",
       "gridPos": {
@@ -1538,8 +1497,6 @@
         "y": 20
       },
       "id": 30,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -1550,7 +1507,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1567,7 +1523,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1584,7 +1539,6 @@
         {
           "alias": "Host Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1604,7 +1558,6 @@
         {
           "alias": "Uptime",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1621,7 +1574,6 @@
         {
           "alias": "Planned Downtime",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1638,7 +1590,6 @@
         {
           "alias": "Unplanned Downtime",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1655,6 +1606,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1681,16 +1635,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Top Five Hosts Downtime (EX03-12)",
       "transform": "table",
       "type": "table"
     }
   ],
-  "refresh": false,
-  "schemaVersion": 22,
-  "style": "dark",
+  "refresh": "",
+  "schemaVersion": 42,
   "tags": [
     "Host",
     "VM",
@@ -1707,7 +1658,7 @@
         "current": {
           "selected": false,
           "text": "default",
-          "value": "default"
+          "value": "DS_OVIRT_DWH"
         },
         "hide": 0,
         "includeAll": false,
@@ -1722,13 +1673,13 @@
         "type": "datasource"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT\n    datacenter_name AS __text, \n    datacenter_id AS __value\nFROM v4_5_latest_configuration_datacenters",
         "hide": 0,
         "includeAll": false,
-        "index": -1,
         "label": "Data Canter",
         "multi": false,
         "name": "datacenter_id",
@@ -1739,19 +1690,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT \n    cluster_name AS __text, \n    cluster_id AS __value \nFROM v4_5_latest_configuration_clusters \nWHERE datacenter_id IN ('$datacenter_id')",
         "hide": 0,
         "includeAll": false,
-        "index": -1,
         "label": "Cluster",
         "multi": false,
         "name": "cluster_id",
@@ -1762,21 +1712,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT var_value\nFROM history_configuration\nWHERE var_name = 'EngineFQDN'",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "EngineFQDN",
         "options": [],
@@ -1786,21 +1733,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT cluster_name\nFROM v4_5_latest_configuration_clusters\nWHERE cluster_id IN ('$cluster_id')",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "cluster_name_url",
         "options": [],
@@ -1810,7 +1754,6 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
@@ -1834,24 +1777,11 @@
       "1h",
       "2h",
       "1d"
-    ],
-    "time_options": [
-      "5m",
-      "15m",
-      "1h",
-      "6h",
-      "12h",
-      "24h",
-      "2d",
-      "7d",
-      "30d"
     ]
   },
   "timezone": "",
   "title": "03 Cluster Dashboard",
-  "uid": "ClusterDashboard",
-  "variables": {
-    "list": []
-  },
-  "version": 1
+  "weekStart": "",
+  "id": null,
+  "uid": "ClusterDashboard"
 }

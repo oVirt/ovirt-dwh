@@ -1,51 +1,11 @@
 {
-  "__inputs": [
-    {
-      "name": null,
-      "label": null,
-      "description": "",
-      "type": "datasource",
-      "pluginId": "postgres",
-      "pluginName": "PostgreSQL"
-    }
-  ],
-  "__requires": [
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "6.7.4"
-    },
-    {
-      "type": "datasource",
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "version": "1.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "singlestat",
-      "name": "Singlestat",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "text",
-      "name": "Text",
-      "version": ""
-    }
-  ],
   "annotations": {
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -56,11 +16,8 @@
   },
   "description": "The system dashboard displays the latest configurations, system entities resources status and usages percent.",
   "editable": true,
-  "gnetId": null,
+  "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1619084216234,
-  "links": [],
   "links": [
     {
       "asDropdown": false,
@@ -77,7 +34,9 @@
   ],
   "panels": [
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -85,12 +44,22 @@
         "y": 0
       },
       "id": 16,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Description",
       "type": "row"
     },
     {
       "content": "\n###### The system dashboard displays the latest configurations, system entities resources status and usage percent.\n\n\n\n",
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 2,
         "w": 24,
@@ -98,10 +67,12 @@
         "y": 1
       },
       "id": 12,
-      "links": [],
       "mode": "markdown",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -127,15 +98,14 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transparent": true,
       "type": "text"
     },
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -144,12 +114,23 @@
       },
       "id": 14,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Reports",
       "type": "row"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "System entities counts list. The number of data centers, clusters, hosts, virtual machines, and storage domains. ",
       "fontSize": "100%",
       "gridPos": {
@@ -159,8 +140,6 @@
         "y": 4
       },
       "id": 4,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -189,7 +168,6 @@
         {
           "alias": "Clusters",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -206,7 +184,6 @@
         {
           "alias": "Hosts",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -223,7 +200,6 @@
         {
           "alias": "Virtual Machines",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -240,7 +216,6 @@
         {
           "alias": "Storage Domains",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -257,6 +232,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -283,6 +261,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -309,15 +290,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "System Entities (EX01-1) ",
       "transform": "table",
       "transparent": true,
       "type": "table"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": true,
       "colorValue": false,
       "colors": [
@@ -325,7 +304,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Average percentage of CPU usage for all hosts in the system. The thresholds are 60% and 80%. This report shows the latest configuration.",
       "format": "percent",
@@ -343,8 +324,6 @@
         "y": 7
       },
       "id": 8,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -358,7 +337,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.2.2",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -380,6 +358,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -407,10 +388,8 @@
         }
       ],
       "thresholds": "60,80",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "System Host CPU Usage (EX01-2)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -422,7 +401,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": true,
       "colorValue": false,
       "colors": [
@@ -430,7 +409,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Average percentage of memory usage for all hosts in the system. The thresholds are 60% and 80%. This report shows the latest configuration.",
       "format": "percent",
@@ -448,8 +429,6 @@
         "y": 7
       },
       "id": 18,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -463,7 +442,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -484,6 +462,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -511,10 +492,8 @@
         }
       ],
       "thresholds": "60,80",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "System Host Memory Usage (EX01-3)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -526,7 +505,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": true,
       "colorValue": false,
       "colors": [
@@ -534,7 +513,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#299c46"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Calculates average uptime percent for all hosts in the system. Thresholds are 60% and 80%.\nThis report shows the latest configuration.",
       "format": "percent",
@@ -552,8 +533,6 @@
         "y": 7
       },
       "id": 9,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -567,7 +546,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.2.2",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -589,6 +567,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -616,10 +597,8 @@
         }
       ],
       "thresholds": "60,80",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "System Host Uptime (EX01-4)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -631,7 +610,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": true,
       "colorValue": false,
       "colors": [
@@ -639,7 +618,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Calculates used disk size percent average for all storage domains in the system from their latest configuration. Thresholds are 60% and 80%.",
       "format": "percent",
@@ -657,8 +638,6 @@
         "y": 7
       },
       "id": 10,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -672,7 +651,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.2.2",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -694,6 +672,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -721,10 +702,8 @@
         }
       ],
       "thresholds": "60,80",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "System Storage Space Usage (EX01-5)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -736,8 +715,8 @@
       "valueName": "avg"
     }
   ],
-  "schemaVersion": 22,
-  "style": "dark",
+  "refresh": "",
+  "schemaVersion": 42,
   "tags": [
     "Host",
     "SD",
@@ -752,7 +731,7 @@
         "current": {
           "selected": false,
           "text": "default",
-          "value": "default"
+          "value": "DS_OVIRT_DWH"
         },
         "hide": 0,
         "includeAll": false,
@@ -767,15 +746,13 @@
         "type": "datasource"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT var_value\nFROM history_configuration\nWHERE var_name = 'EngineFQDN'",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "EngineFQDN",
         "options": [],
@@ -785,7 +762,6 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
@@ -809,24 +785,11 @@
       "1h",
       "2h",
       "1d"
-    ],
-    "time_options": [
-      "5m",
-      "15m",
-      "1h",
-      "6h",
-      "12h",
-      "24h",
-      "2d",
-      "7d",
-      "30d"
     ]
   },
   "timezone": "",
   "title": "01 System Dashboard",
-  "uid": "SystemDashboard",
-  "variables": {
-    "list": []
-  },
-  "version": 1
+  "weekStart": "",
+  "id": null,
+  "uid": "SystemDashboard"
 }
