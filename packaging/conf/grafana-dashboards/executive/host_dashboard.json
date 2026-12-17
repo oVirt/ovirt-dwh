@@ -1,63 +1,11 @@
 {
-  "__inputs": [
-    {
-      "name": null,
-      "label": null,
-      "description": "",
-      "type": "datasource",
-      "pluginId": "postgres",
-      "pluginName": "PostgreSQL"
-    }
-  ],
-  "__requires": [
-    {
-      "type": "panel",
-      "id": "gauge",
-      "name": "Gauge",
-      "version": ""
-    },
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "6.7.4"
-    },
-    {
-      "type": "panel",
-      "id": "graph",
-      "name": "Graph",
-      "version": ""
-    },
-    {
-      "type": "datasource",
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "version": "1.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "singlestat",
-      "name": "Singlestat",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "text",
-      "name": "Text",
-      "version": ""
-    }
-  ],
   "annotations": {
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -68,11 +16,8 @@
   },
   "description": "The host dashboard displays the configuration details and resources usage metrics of a selected host.",
   "editable": true,
-  "gnetId": null,
+  "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1590583286094,
-  "links": [],
   "links": [
     {
       "asDropdown": false,
@@ -90,7 +35,9 @@
   "panels": [
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -99,12 +46,22 @@
       },
       "id": 38,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Description",
       "type": "row"
     },
     {
       "content": "###### The host dashboard displays the configuration details and resources usage metrics of a selected host.",
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 2,
         "w": 23,
@@ -113,15 +70,22 @@
       },
       "id": 36,
       "mode": "markdown",
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "transparent": true,
       "type": "text"
     },
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -130,13 +94,23 @@
       },
       "id": 28,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Configuration Details",
       "type": "row"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The data center and cluster of the host. In the latest configuration.\n",
       "fontSize": "100%",
       "gridPos": {
@@ -152,7 +126,6 @@
           "url": ""
         }
       ],
-      "pageSize": null,
       "pluginVersion": "6.2.2",
       "showHeader": true,
       "sort": {
@@ -163,7 +136,6 @@
         {
           "alias": "Data Center",
           "align": "",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -180,7 +152,6 @@
         {
           "alias": "Cluster",
           "align": "",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -197,7 +168,6 @@
         {
           "alias": "FQDN or IP",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -214,7 +184,6 @@
         {
           "alias": "Create Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -231,7 +200,6 @@
         {
           "alias": "Update Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -248,7 +216,6 @@
         {
           "alias": "Delete Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -265,6 +232,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "hide": false,
@@ -292,16 +262,15 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transform": "table",
       "type": "table"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The latest configuration details of the host.",
       "fontSize": "100%",
       "gridPos": {
@@ -311,8 +280,6 @@
         "y": 6
       },
       "id": 10,
-      "links": [],
-      "pageSize": null,
       "pluginVersion": "6.2.2",
       "showHeader": true,
       "sort": {
@@ -323,7 +290,6 @@
         {
           "alias": "Host Operating System",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -340,7 +306,6 @@
         {
           "alias": "Server Manufacturer",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -357,7 +322,6 @@
         {
           "alias": "Server Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -374,7 +338,6 @@
         {
           "alias": "Server Serial Number",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -391,6 +354,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -417,14 +383,11 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transform": "table",
       "type": "table"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorPostfix": false,
       "colorPrefix": false,
@@ -434,7 +397,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 0,
       "description": "The status of the host. In the latest configuration.",
       "format": "none",
@@ -452,8 +417,6 @@
         "y": 8
       },
       "id": 34,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -467,7 +430,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -483,13 +445,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -517,10 +480,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Status (EX04-3)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "50%",
       "valueMaps": [
         {
@@ -532,7 +493,7 @@
       "valueName": "current"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -540,7 +501,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 0,
       "description": "The number of running virtual machines on the host. In the latest configuration.",
       "format": "none",
@@ -558,8 +521,6 @@
         "y": 8
       },
       "id": 9,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -573,7 +534,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -589,13 +549,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "hide": false,
@@ -624,10 +585,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Number of Running VMs (EX04-4)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "70%",
       "valueMaps": [
         {
@@ -639,7 +598,7 @@
       "valueName": "current"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -647,7 +606,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 0,
       "description": "The number of CPU's of the host. In the latest configuration.",
       "format": "none",
@@ -665,8 +626,6 @@
         "y": 8
       },
       "id": 24,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -680,7 +639,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -696,13 +654,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -730,10 +689,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Number of CPUs (EX04-5)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "70%",
       "valueMaps": [
         {
@@ -745,7 +702,7 @@
       "valueName": "current"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -753,7 +710,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "The memory size of the host. In the latest configuration.",
       "format": "decgbytes",
@@ -771,8 +730,6 @@
         "y": 8
       },
       "id": 23,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -786,7 +743,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -802,13 +758,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -836,10 +793,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Memory Size (EX04-6)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "70%",
       "valueMaps": [
         {
@@ -851,7 +806,7 @@
       "valueName": "current"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": false,
       "colors": [
@@ -859,7 +814,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "The total disks size of running virtual machines on the host. In the latest configuration.",
       "format": "decgbytes",
@@ -877,8 +834,6 @@
         "y": 8
       },
       "id": 32,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -892,7 +847,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "",
@@ -908,13 +862,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "hide": false,
@@ -943,10 +898,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Running VMs Total Disk Size (EX04-7)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "70%",
       "valueMaps": [
         {
@@ -958,7 +911,7 @@
       "valueName": "current"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorPostfix": false,
       "colorPrefix": false,
@@ -968,7 +921,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Running virtual machines total CPU cores vs. host number of CPUs. In the latest configuration.",
       "format": "percentunit",
@@ -986,8 +941,6 @@
         "y": 8
       },
       "id": 25,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -1001,7 +954,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.7.4",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -1018,13 +970,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "hide": false,
@@ -1053,10 +1006,8 @@
         }
       ],
       "thresholds": "0.85,1",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Running VMs CPU Overcommit (EX04-8) ",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "70%",
       "valueMaps": [
         {
@@ -1068,7 +1019,9 @@
       "valueName": "current"
     },
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The uptime percentage of the host, over the selected period.",
       "gridPos": {
         "h": 4,
@@ -1091,8 +1044,7 @@
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "green",
-                  "value": null
+                  "color": "green"
                 }
               ]
             },
@@ -1108,6 +1060,9 @@
       "pluginVersion": "6.7.4",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1134,6 +1089,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1160,14 +1118,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Uptime (EX04-9)",
       "type": "gauge"
     },
     {
-      "cacheTimeout": null,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The CPU usage percentage of the host. In the latest configuration.",
       "gridPos": {
         "h": 4,
@@ -1176,7 +1133,6 @@
         "y": 11
       },
       "id": 16,
-      "links": [],
       "options": {
         "fieldOptions": {
           "calcs": [
@@ -1198,8 +1154,7 @@
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "#299c46",
-                  "value": null
+                  "color": "#299c46"
                 },
                 {
                   "color": "rgba(237, 129, 40, 0.89)",
@@ -1223,6 +1178,9 @@
       "pluginVersion": "6.7.4",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1249,14 +1207,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "CPU Usage (EX04-10)",
       "type": "gauge"
     },
     {
-      "cacheTimeout": null,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The Memory usage percentage of the host. In the latest configuration.",
       "gridPos": {
         "h": 4,
@@ -1265,7 +1222,6 @@
         "y": 11
       },
       "id": 17,
-      "links": [],
       "options": {
         "fieldOptions": {
           "calcs": [
@@ -1287,8 +1243,7 @@
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "#299c46",
-                  "value": null
+                  "color": "#299c46"
                 },
                 {
                   "color": "rgba(237, 129, 40, 0.89)",
@@ -1312,6 +1267,9 @@
       "pluginVersion": "6.7.4",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1338,14 +1296,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Memory Usage (EX04-11)",
       "type": "gauge"
     },
     {
-      "cacheTimeout": null,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Running virtual machines total used disks size vs. Running virtual machines total disks size. In the latest configuration.",
       "gridPos": {
         "h": 4,
@@ -1354,7 +1311,6 @@
         "y": 11
       },
       "id": 39,
-      "links": [],
       "options": {
         "fieldOptions": {
           "calcs": [
@@ -1376,8 +1332,7 @@
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "#299c46",
-                  "value": null
+                  "color": "#299c46"
                 },
                 {
                   "color": "rgba(237, 129, 40, 0.89)",
@@ -1401,6 +1356,9 @@
       "pluginVersion": "6.7.4",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "hide": false,
@@ -1428,13 +1386,11 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Disk Usage (EX04-12)",
       "type": "gauge"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorPostfix": false,
       "colorPrefix": false,
@@ -1444,7 +1400,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "Running virtual machines total memory size vs. host memory size. In the latest configuration.",
       "format": "percentunit",
@@ -1462,8 +1420,6 @@
         "y": 11
       },
       "id": 31,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -1477,7 +1433,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "pluginVersion": "6.7.4",
       "postfix": "",
       "postfixFontSize": "50%",
@@ -1494,13 +1449,14 @@
         "fillColor": "rgba(31, 118, 189, 0.18)",
         "full": false,
         "lineColor": "rgb(31, 120, 193)",
-        "show": false,
-        "ymax": null,
-        "ymin": null
+        "show": false
       },
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "hide": false,
@@ -1529,10 +1485,8 @@
         }
       ],
       "thresholds": "0.85,1",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Running VMs Memory Overcommit (EX04-13)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "70%",
       "valueMaps": [
         {
@@ -1544,8 +1498,11 @@
       "valueName": "current"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The virtual machines running on the host, and the size of their resources. In the latest configuration.",
       "fontSize": "100%",
       "gridPos": {
@@ -1555,7 +1512,6 @@
         "y": 15
       },
       "id": 8,
-      "pageSize": null,
       "showHeader": true,
       "sort": {
         "col": 0,
@@ -1565,7 +1521,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1582,7 +1537,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1599,7 +1553,6 @@
         {
           "alias": "VM Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1619,7 +1572,6 @@
         {
           "alias": "CPU Cores",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1636,7 +1588,6 @@
         {
           "alias": "Memory Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1653,7 +1604,6 @@
         {
           "alias": "Disk Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1670,7 +1620,6 @@
         {
           "alias": "Used Disk Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1687,6 +1636,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1713,16 +1665,16 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Running VM Resources (EX04-14)",
       "transform": "table",
       "type": "table"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "The latest host interfaces configuration details.",
       "fontSize": "100%",
       "gridPos": {
@@ -1732,8 +1684,6 @@
         "y": 25
       },
       "id": 4,
-      "links": [],
-      "pageSize": null,
       "pluginVersion": "6.7.4",
       "showHeader": true,
       "sort": {
@@ -1744,7 +1694,6 @@
         {
           "alias": "Interface Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1761,7 +1710,6 @@
         {
           "alias": "Interface Type",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1778,7 +1726,6 @@
         {
           "alias": "Interface Mac Address",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1795,7 +1742,6 @@
         {
           "alias": "Logical Network",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1812,7 +1758,6 @@
         {
           "alias": "IP ",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1829,7 +1774,6 @@
         {
           "alias": "Create Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1846,7 +1790,6 @@
         {
           "alias": "Update Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -1863,6 +1806,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -1889,15 +1835,15 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Ethernet Interface Inventory (EX04-15)",
       "transform": "table",
       "type": "table"
     },
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -1906,15 +1852,26 @@
       },
       "id": 30,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Resource Usage Over Time",
       "type": "row"
     },
     {
       "aliasColors": {},
+      "autoMigrateFrom": "graph",
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average CPU usage and peaks of the host, over the selected period.",
       "fill": 1,
       "fillGradient": 0,
@@ -1951,6 +1908,9 @@
       "steppedLine": false,
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "hide": false,
@@ -1978,6 +1938,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -2005,52 +1968,44 @@
         }
       ],
       "thresholds": [],
-      "timeFrom": null,
       "timeRegions": [],
-      "timeShift": null,
       "title": "Average and Peak CPU Usage (over time) (EX04-16)",
       "tooltip": {
         "shared": true,
         "sort": 0,
         "value_type": "individual"
       },
-      "type": "graph",
+      "type": "timeseries",
       "xaxis": {
-        "buckets": null,
         "mode": "time",
-        "name": null,
         "show": true,
         "values": []
       },
       "yaxes": [
         {
           "format": "percent",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         },
         {
           "format": "short",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         }
       ],
       "yaxis": {
-        "align": false,
-        "alignLevel": null
+        "align": false
       }
     },
     {
       "aliasColors": {},
+      "autoMigrateFrom": "graph",
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average memory usage and peaks of the host, over the selected period.",
       "fill": 1,
       "fillGradient": 0,
@@ -2087,6 +2042,9 @@
       "steppedLine": false,
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -2113,6 +2071,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -2140,52 +2101,44 @@
         }
       ],
       "thresholds": [],
-      "timeFrom": null,
       "timeRegions": [],
-      "timeShift": null,
       "title": "Average and Peak Memory Usage (over time) (EX04-17)",
       "tooltip": {
         "shared": true,
         "sort": 0,
         "value_type": "individual"
       },
-      "type": "graph",
+      "type": "timeseries",
       "xaxis": {
-        "buckets": null,
         "mode": "time",
-        "name": null,
         "show": true,
         "values": []
       },
       "yaxes": [
         {
           "format": "percent",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         },
         {
           "format": "short",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         }
       ],
       "yaxis": {
-        "align": false,
-        "alignLevel": null
+        "align": false
       }
     },
     {
       "aliasColors": {},
+      "autoMigrateFrom": "graph",
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average transmit and receive rates of the host interfaces, over the selected period.",
       "fill": 1,
       "fillGradient": 0,
@@ -2224,6 +2177,9 @@
       "steppedLine": false,
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "hide": false,
@@ -2251,6 +2207,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -2278,20 +2237,16 @@
         }
       ],
       "thresholds": [],
-      "timeFrom": null,
       "timeRegions": [],
-      "timeShift": null,
       "title": "Ethernet Interface Tx and Rx Rates (over time) (EX04-18)",
       "tooltip": {
         "shared": true,
         "sort": 0,
         "value_type": "individual"
       },
-      "type": "graph",
+      "type": "timeseries",
       "xaxis": {
-        "buckets": null,
         "mode": "time",
-        "name": null,
         "show": true,
         "values": []
       },
@@ -2299,32 +2254,28 @@
         {
           "decimals": 1,
           "format": "percent",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": true
         },
         {
           "format": "short",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": false
         }
       ],
       "yaxis": {
-        "align": false,
-        "alignLevel": null
+        "align": false
       }
     },
     {
       "aliasColors": {},
+      "autoMigrateFrom": "graph",
       "bars": false,
       "dashLength": 10,
       "dashes": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "Average transmitted and received total dropped packets of the host interfaces, over the selected period.",
       "fill": 1,
       "fillGradient": 0,
@@ -2364,6 +2315,9 @@
       "steppedLine": false,
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "hide": false,
@@ -2391,6 +2345,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -2418,20 +2375,16 @@
         }
       ],
       "thresholds": [],
-      "timeFrom": null,
       "timeRegions": [],
-      "timeShift": null,
       "title": "Ethernet Interface Tx and Rx Dropped Packets (over time) (EX04-19)",
       "tooltip": {
         "shared": true,
         "sort": 0,
         "value_type": "individual"
       },
-      "type": "graph",
+      "type": "timeseries",
       "xaxis": {
-        "buckets": null,
         "mode": "time",
-        "name": null,
         "show": true,
         "values": []
       },
@@ -2439,30 +2392,23 @@
         {
           "decimals": 1,
           "format": "none",
-          "label": null,
           "logBase": 1,
-          "max": null,
           "min": "0",
           "show": true
         },
         {
           "format": "short",
-          "label": null,
           "logBase": 1,
-          "max": null,
-          "min": null,
           "show": false
         }
       ],
       "yaxis": {
-        "align": false,
-        "alignLevel": null
+        "align": false
       }
     }
   ],
-  "refresh": false,
-  "schemaVersion": 22,
-  "style": "dark",
+  "refresh": "",
+  "schemaVersion": 42,
   "tags": [
     "Host",
     "CPU",
@@ -2478,7 +2424,7 @@
         "current": {
           "selected": false,
           "text": "default",
-          "value": "default"
+          "value": "DS_OVIRT_DWH"
         },
         "hide": 0,
         "includeAll": false,
@@ -2493,7 +2439,6 @@
         "type": "datasource"
       },
       {
-        "allValue": null,
         "current": {
           "selected": true,
           "text": "No",
@@ -2521,13 +2466,13 @@
         "type": "custom"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT   \n    CAST ( host_id AS varchar ) AS __value,  \n    CASE          \n        WHEN delete_date IS NULL  \t     \t    \n            THEN host_name \t \t\n        WHEN delete_date IS NOT null  \t      \t    \n            THEN host_name || ' (Removed on ' || CAST ( CAST ( delete_date AS date ) AS varchar ) || ')'  \n    END AS __text  \t\t\nFROM v4_5_configuration_history_hosts  \t\t\nWHERE       \t\t    \n    history_id           \t\t\t    \n        IN               \t\t\t\t\n            (  \t             \t\t\t\t\t\n                SELECT MAX ( a.history_id )  \t\t         \t\t\t\t\t\n                FROM v4_5_configuration_history_hosts a  \t\t         \t\t\t\t\t\n                GROUP BY a.host_id \t         \t\t\t\t\n            )\t\t\n    AND \t    \t\t\t    \n        CASE  \t        \t\t\t\t    \n            WHEN '$show_deleted'='Yes' \t            \t\t\t\t\t   \n                THEN 1=1 \t\t    \t\t\t\t\t\n            WHEN '$show_deleted'='No' \t\t        \t\t\t\t\t    \n                THEN v4_5_configuration_history_hosts.delete_date ISNULL \t                \n        END ",
         "hide": 0,
         "includeAll": false,
-        "index": -1,
         "label": "Host",
         "multi": false,
         "name": "host_id",
@@ -2538,21 +2483,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT var_value\nFROM history_configuration\nWHERE var_name = 'EngineFQDN'",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "EngineFQDN",
         "options": [],
@@ -2562,21 +2504,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT host_name\nFROM v4_5_configuration_history_hosts\nWHERE\n    host_id IN ('$host_id')\n    AND history_id\n        IN\n            (\n                SELECT MAX ( a.history_id )\n                FROM v4_5_configuration_history_hosts a\n                 GROUP BY a.host_id\n            )\n    AND delete_date IS NULL",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "host_name_url",
         "options": [],
@@ -2586,7 +2525,6 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
@@ -2614,9 +2552,7 @@
   },
   "timezone": "",
   "title": "04 Host Dashboard",
-  "uid": "HostDashboard",
-  "variables": {
-    "list": []
-  },
-  "version": 1
+  "weekStart": "",
+  "id": null,
+  "uid": "HostDashboard"
 }

@@ -1,51 +1,11 @@
 {
-  "__inputs": [
-    {
-      "name": null,
-      "label": null,
-      "description": "",
-      "type": "datasource",
-      "pluginId": "postgres",
-      "pluginName": "PostgreSQL"
-    }
-  ],
-  "__requires": [
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "6.7.4"
-    },
-    {
-      "type": "datasource",
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "version": "1.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "singlestat",
-      "name": "Singlestat",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "text",
-      "name": "Text",
-      "version": ""
-    }
-  ],
   "annotations": {
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -56,11 +16,8 @@
   },
   "description": "The cluster quality of service - hosts dashboard contains reports that shows the time and total time each host have performed above/below the CPU or the memory threshold, using a single stats and a table.",
   "editable": true,
-  "gnetId": null,
+  "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1591283019191,
-  "links": [],
   "links": [
     {
       "asDropdown": false,
@@ -78,7 +35,9 @@
   "panels": [
     {
       "collapsed": false,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -87,12 +46,22 @@
       },
       "id": 17,
       "panels": [],
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Description",
       "type": "row"
     },
     {
       "content": "\n###### This dashboard contains reports that shows the time and total time each host have performed above/below the CPU or memory threshold.\n\n\n\n",
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "",
       "gridPos": {
         "h": 2,
@@ -101,10 +70,12 @@
         "y": 1
       },
       "id": 13,
-      "links": [],
       "mode": "markdown",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -130,14 +101,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transparent": true,
       "type": "text"
     },
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -145,11 +115,19 @@
         "y": 3
       },
       "id": 15,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Reports",
       "type": "row"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": true,
       "colors": [
@@ -157,7 +135,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "This report displays the time hosts have performed above CPU threshold.",
       "format": "m",
@@ -175,8 +155,6 @@
         "y": 4
       },
       "id": 11,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -190,7 +168,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "Time Above CPU Threshold",
@@ -211,6 +188,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -238,10 +218,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Time Above CPU Threshold (SL04-1)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -253,7 +231,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": true,
       "colors": [
@@ -261,7 +239,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "This report displays the time hosts have performed above memory threshold.",
       "format": "m",
@@ -279,8 +259,6 @@
         "y": 4
       },
       "id": 10,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -294,7 +272,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "Time Above Memory Threshold",
@@ -315,6 +292,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -342,10 +322,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Time Above Memory Threshold (SL04-2)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -357,7 +335,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": true,
       "colors": [
@@ -365,7 +343,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "This report displays the time hosts have performed below CPU threshold.",
       "format": "m",
@@ -383,8 +363,6 @@
         "y": 6
       },
       "id": 8,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -398,7 +376,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "Time Below CPU Threshold",
@@ -419,6 +396,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -446,10 +426,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Time Below CPU Threshold (SL04-3)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -461,7 +439,7 @@
       "valueName": "avg"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "singlestat",
       "colorBackground": false,
       "colorValue": true,
       "colors": [
@@ -469,7 +447,9 @@
         "rgba(237, 129, 40, 0.89)",
         "#d44a3a"
       ],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "decimals": 2,
       "description": "This report displays the time hosts have performed below memory threshold.",
       "format": "m",
@@ -487,8 +467,6 @@
         "y": 6
       },
       "id": 9,
-      "interval": null,
-      "links": [],
       "mappingType": 1,
       "mappingTypes": [
         {
@@ -502,7 +480,6 @@
       ],
       "maxDataPoints": 100,
       "nullPointMode": "connected",
-      "nullText": null,
       "postfix": "",
       "postfixFontSize": "50%",
       "prefix": "Time Below Memory Threshold",
@@ -523,6 +500,9 @@
       "tableColumn": "",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -550,10 +530,8 @@
         }
       ],
       "thresholds": "",
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Time Below Memory Threshold (SL04-4)",
-      "type": "singlestat",
+      "type": "stat",
       "valueFontSize": "80%",
       "valueMaps": [
         {
@@ -565,8 +543,11 @@
       "valueName": "avg"
     },
     {
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays the total time each host performed above the CPU or the memory threshold.",
       "fontSize": "100%",
       "gridPos": {
@@ -576,8 +557,6 @@
         "y": 8
       },
       "id": 6,
-      "links": [],
-      "pageSize": null,
       "scroll": true,
       "showHeader": true,
       "sort": {
@@ -588,7 +567,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -605,7 +583,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -622,7 +599,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -639,7 +615,6 @@
         {
           "alias": "Host Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -659,7 +634,6 @@
         {
           "alias": "Host Delete Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -676,7 +650,6 @@
         {
           "alias": "Time Above CPU Threshold",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -693,7 +666,6 @@
         {
           "alias": "Time Above Memory Threshold",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -710,7 +682,6 @@
         {
           "alias": "Overall Host Time",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -727,6 +698,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -753,6 +727,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -779,16 +756,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Cluster Quality of Service - Hosts (SL04-5)",
       "transform": "table",
       "type": "table"
     }
   ],
-  "refresh": false,
-  "schemaVersion": 22,
-  "style": "dark",
+  "refresh": "",
+  "schemaVersion": 42,
   "tags": [
     "Host",
     "Cluster",
@@ -801,7 +775,7 @@
         "current": {
           "selected": false,
           "text": "default",
-          "value": "default"
+          "value": "DS_OVIRT_DWH"
         },
         "hide": 0,
         "includeAll": false,
@@ -816,7 +790,6 @@
         "type": "datasource"
       },
       {
-        "allValue": null,
         "current": {
           "tags": [],
           "text": "No",
@@ -844,13 +817,13 @@
         "type": "custom"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT   \n    CAST ( datacenter_id AS varchar ) AS __value,  \n    CASE          \n        WHEN delete_date IS NULL  \t     \t    \n            THEN datacenter_name \t \t\n        WHEN delete_date IS NOT null  \t      \t    \n            THEN datacenter_name || ' (Removed on ' || CAST ( CAST ( delete_date AS date ) AS varchar ) || ')'  \n    END AS __text  \t\t\nFROM v4_5_configuration_history_datacenters  \t\t\nWHERE       \t\t    \n    history_id           \t\t\t    \n        IN               \t\t\t\t\n            (  \t             \t\t\t\t\t\n                SELECT MAX ( a.history_id )  \t\t         \t\t\t\t\t\n                FROM v4_5_configuration_history_datacenters a  \t\t         \t\t\t\t\t\n                GROUP BY a.datacenter_id \t         \t\t\t\t\n            ) \t \t\t\t\n    AND datacenter_id  \t         \t\t\t    \n        IN \t\t\t     \t\t\t\t    \n            ( \t\t\t\t\t \t\t\t\t\t\t\n                SELECT DISTINCT datacenter_id \t\t\t\t\t \t\t\t\t\t\t\n                FROM v4_5_configuration_history_clusters \t\t\t\t\t \t\t\t\t\t\t\n                WHERE  \t\t\t\t\t     \t\t\t\t\t\t    \n                    cluster_id \t\t\t\t\t         \t\t\t\t\t\t        \n                        IN \t\t\t\t\t             \t\t\t\t\t\t            \n                            ( \t\t\t\t\t\t\t\t\t \t\t\t\t\t\t\t\t\t\t\n                                SELECT DISTINCT cluster_id \t\t\t\t\t\t\t\t\t \t\t\t\t\t\t\t\t\t\t\n                                FROM v4_5_configuration_history_hosts  \t\t\t\t\t\t\t\t \t\t\t\t\t\t\t\t\t\n                            ) \t\t\t\t \t\t\t\t\t\n            ) \t \t\t\t\n    AND \t    \t\t\t    \n        CASE  \t        \t\t\t\t    \n            WHEN '$show_deleted'='Yes' \t            \t\t\t\t\t    \n                THEN 1=1 \t\t    \t\t\t\t\t\n            WHEN '$show_deleted'='No' \t\t        \t\t\t\t\t    \n                THEN v4_5_configuration_history_datacenters.delete_date ISNULL \t                \n        END  ",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Data Center",
         "multi": true,
         "name": "datacenter_id",
@@ -861,19 +834,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT        \n    CAST ( cluster_id AS varchar ) AS __value,  \t\n    CASE      \t    \n        WHEN delete_date IS NULL  \t     \t\t    \n            THEN cluster_name \t \t\t\n        WHEN delete_date IS NOT null  \t      \t\t    \n            THEN cluster_name || ' (Removed on ' || CAST ( CAST ( delete_date AS date ) AS varchar ) || ')'  \t\n    END AS __text  \t\nFROM v4_5_configuration_history_clusters  \t\nWHERE       \t    \n    history_id           \t\t    \n        IN               \t\t\t    \n            (  \t             \t\t\t\t\t\n                SELECT MAX ( a.history_id )  \t\t         \t\t\t\t\t\n                FROM v4_5_configuration_history_clusters a  \t\t         \t\t\t\t\t\n                GROUP BY a.cluster_id \t         \t\t\t\t\n            ) \t \t\t\n    AND cluster_id  \t         \t\t    \n        IN \t\t\t     \t\t\t    \n            ( \t\t\t\t\t \t\t\t\t\t\n                SELECT DISTINCT cluster_id \t\t\t\t\t \t\t\t\t\t\n                FROM v4_5_configuration_history_hosts \t\t\t\t \t\t\t\t\n            ) \t \t\t\n    AND \t    \t\t    \n        CASE  \t        \t\t\t    \n            WHEN '$show_deleted'='Yes' \t            \t\t\t\t    \n                THEN 1=1 \t\t    \t\t\t\t\n            WHEN '$show_deleted'='No' \t\t        \t\t\t\t    \n                THEN v4_5_configuration_history_clusters.delete_date ISNULL \t    \t\t\t\n        END     \t\t\n    AND datacenter_id IN ($datacenter_id) ",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Cluster",
         "multi": true,
         "name": "cluster_id",
@@ -884,19 +856,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT   \n    CAST ( host_id AS varchar ) AS __value,  \n    CASE          \n        WHEN delete_date IS NULL  \t     \t    \n            THEN host_name \t \t\n        WHEN delete_date IS NOT null  \t      \t    \n            THEN host_name || ' (Removed on ' || CAST ( CAST ( delete_date AS date ) AS varchar ) || ')'  \n    END AS __text  \t\t\nFROM v4_5_configuration_history_hosts  \t\t\nWHERE       \t\t    \n    history_id           \t\t\t    \n        IN               \t\t\t\t\n            (  \t             \t\t\t\t\t\n                SELECT MAX ( a.history_id )  \t\t         \t\t\t\t\t\n                FROM v4_5_configuration_history_hosts a  \t\t         \t\t\t\t\t\n                GROUP BY a.host_id \t         \t\t\t\t\n            ) \t \t\t\t\n    AND cluster_id IN ($cluster_id)  \t\t\t\n    AND \t    \t\t\t    \n        CASE  \t        \t\t\t\t    \n            WHEN '$show_deleted'='Yes' \t            \t\t\t\t\t    \n                THEN 1=1 \t\t    \t\t\t\t\t\n            WHEN '$show_deleted'='No' \t\t        \t\t\t\t\t    \n                THEN v4_5_configuration_history_hosts.delete_date ISNULL \t                \n        END",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Host",
         "multi": true,
         "name": "host_id",
@@ -907,13 +878,11 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {
           "tags": [],
           "text": "60",
@@ -1036,7 +1005,6 @@
         "type": "custom"
       },
       {
-        "allValue": null,
         "current": {
           "tags": [],
           "text": "60",
@@ -1159,15 +1127,13 @@
         "type": "custom"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT var_value\nFROM history_configuration\nWHERE var_name = 'EngineFQDN'",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "EngineFQDN",
         "options": [],
@@ -1177,7 +1143,6 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
@@ -1201,24 +1166,11 @@
       "1h",
       "2h",
       "1d"
-    ],
-    "time_options": [
-      "5m",
-      "15m",
-      "1h",
-      "6h",
-      "12h",
-      "24h",
-      "2d",
-      "7d",
-      "30d"
     ]
   },
   "timezone": "",
   "title": "04 Cluster Quality of Service - Hosts Dashboard",
-  "uid": "ClusterQualityofServiceHosts",
-  "variables": {
-    "list": []
-  },
-  "version": 1
+  "weekStart": "",
+  "id": null,
+  "uid": "ClusterQualityofServiceHosts"
 }

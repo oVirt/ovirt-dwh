@@ -1,51 +1,11 @@
 {
-  "__inputs": [
-    {
-      "name": null,
-      "label": null,
-      "description": "",
-      "type": "datasource",
-      "pluginId": "postgres",
-      "pluginName": "PostgreSQL"
-    }
-  ],
-  "__requires": [
-    {
-      "type": "panel",
-      "id": "gauge",
-      "name": "Gauge",
-      "version": ""
-    },
-    {
-      "type": "grafana",
-      "id": "grafana",
-      "name": "Grafana",
-      "version": "6.7.4"
-    },
-    {
-      "type": "datasource",
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "version": "1.0.0"
-    },
-    {
-      "type": "panel",
-      "id": "table",
-      "name": "Table",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "text",
-      "name": "Text",
-      "version": ""
-    }
-  ],
   "annotations": {
     "list": [
       {
         "builtIn": 1,
-        "datasource": "-- Grafana --",
+        "datasource": {
+          "uid": "-- Grafana --"
+        },
         "enable": true,
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
@@ -56,11 +16,8 @@
   },
   "description": "The hosts uptime dashboard displays data about the hosts uptime and downtime",
   "editable": true,
-  "gnetId": null,
+  "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "id": null,
-  "iteration": 1591533734628,
-  "links": [],
   "links": [
     {
       "asDropdown": false,
@@ -77,7 +34,9 @@
   ],
   "panels": [
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -85,12 +44,22 @@
         "y": 0
       },
       "id": 10,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Description",
       "type": "row"
     },
     {
       "content": "\n###### This dashboard displays data about the hosts uptime and downtime.\n\n\n\n",
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "",
       "gridPos": {
         "h": 2,
@@ -99,10 +68,12 @@
         "y": 1
       },
       "id": 6,
-      "links": [],
       "mode": "markdown",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "time_series",
           "group": [],
           "metricColumn": "none",
@@ -128,14 +99,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
-      "title": "",
       "transparent": true,
       "type": "text"
     },
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -143,12 +113,21 @@
         "y": 3
       },
       "id": 8,
+      "targets": [
+        {
+          "datasource": {
+            "uid": "$datasource"
+          },
+          "refId": "A"
+        }
+      ],
       "title": "Reports",
       "type": "row"
     },
     {
-      "cacheTimeout": null,
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays the average planned downtime of a selected host within a selected period.",
       "gridPos": {
         "h": 6,
@@ -157,7 +136,6 @@
         "y": 4
       },
       "id": 3,
-      "links": [],
       "options": {
         "fieldOptions": {
           "calcs": [
@@ -176,8 +154,7 @@
               "steps": [
                 {
                   "color": "green",
-                  "index": 0,
-                  "value": null
+                  "index": 0
                 },
                 {
                   "color": "red",
@@ -193,8 +170,7 @@
           "thresholds": [
             {
               "color": "green",
-              "index": 0,
-              "value": null
+              "index": 0
             },
             {
               "color": "red",
@@ -211,6 +187,9 @@
       "pluginVersion": "6.7.4",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -237,6 +216,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -263,13 +245,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Host Downtime (SL02-1)",
       "type": "gauge"
     },
     {
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays the average unplanned downtime of a selected host within a selected period.",
       "gridPos": {
         "h": 6,
@@ -278,7 +260,6 @@
         "y": 4
       },
       "id": 12,
-      "links": [],
       "options": {
         "fieldOptions": {
           "calcs": [
@@ -297,8 +278,7 @@
               "steps": [
                 {
                   "color": "green",
-                  "index": 0,
-                  "value": null
+                  "index": 0
                 },
                 {
                   "color": "red",
@@ -314,8 +294,7 @@
           "thresholds": [
             {
               "color": "green",
-              "index": 0,
-              "value": null
+              "index": 0
             },
             {
               "color": "red",
@@ -332,6 +311,9 @@
       "pluginVersion": "6.7.4",
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -358,6 +340,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -384,15 +369,15 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Host Downtime (SL02-2)",
       "type": "gauge"
     },
     {
-      "cacheTimeout": null,
+      "autoMigrateFrom": "table-old",
       "columns": [],
-      "datasource": "$datasource",
+      "datasource": {
+        "uid": "$datasource"
+      },
       "description": "This report displays the average uptime and downtime of a selected host within a selected period.",
       "fontSize": "100%",
       "gridPos": {
@@ -402,8 +387,6 @@
         "y": 10
       },
       "id": 4,
-      "links": [],
-      "pageSize": null,
       "pluginVersion": "6.2.2",
       "scroll": true,
       "showHeader": true,
@@ -415,7 +398,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -432,7 +414,6 @@
         {
           "alias": "",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -449,7 +430,6 @@
         {
           "alias": "Host Name",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -509,7 +489,6 @@
         {
           "alias": "Planned Downtime (time)",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -526,7 +505,6 @@
         {
           "alias": "Unplanned Downtime (time)",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -543,7 +521,6 @@
         {
           "alias": "Uptime (time)",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -560,7 +537,6 @@
         {
           "alias": "Number of CPUs",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -577,7 +553,6 @@
         {
           "alias": "Memory Size",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -594,7 +569,6 @@
         {
           "alias": "Create Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -611,7 +585,6 @@
         {
           "alias": "Update Date",
           "align": "auto",
-          "colorMode": null,
           "colors": [
             "rgba(245, 54, 54, 0.9)",
             "rgba(237, 129, 40, 0.89)",
@@ -628,6 +601,9 @@
       ],
       "targets": [
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -654,6 +630,9 @@
           ]
         },
         {
+          "datasource": {
+            "uid": "$datasource"
+          },
           "format": "table",
           "group": [],
           "metricColumn": "none",
@@ -680,15 +659,13 @@
           ]
         }
       ],
-      "timeFrom": null,
-      "timeShift": null,
       "title": "Host Uptime (SL02-3)",
       "transform": "table",
       "type": "table"
     }
   ],
-  "schemaVersion": 22,
-  "style": "dark",
+  "refresh": "",
+  "schemaVersion": 42,
   "tags": [
     "Host",
     "Cluster",
@@ -704,7 +681,7 @@
         "current": {
           "selected": false,
           "text": "default",
-          "value": "default"
+          "value": "DS_OVIRT_DWH"
         },
         "hide": 0,
         "includeAll": false,
@@ -719,13 +696,13 @@
         "type": "datasource"
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT\n    datacenter_name AS __text,\n    datacenter_id AS __value\nFROM v4_5_latest_configuration_datacenters",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Data Center",
         "multi": true,
         "name": "datacenter_id",
@@ -736,19 +713,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT\n    cluster_name AS __text,\n    cluster_id AS __value\nFROM v4_5_latest_configuration_clusters\nWHERE datacenter_id IN ($datacenter_id)",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Cluster",
         "multi": true,
         "name": "cluster_id",
@@ -759,19 +735,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT\n    host_name AS __text,\n    host_id AS __value\nFROM v4_5_latest_configuration_hosts\nWHERE cluster_id IN ($cluster_id)",
         "hide": 0,
         "includeAll": true,
-        "index": -1,
         "label": "Host",
         "multi": true,
         "name": "host_id",
@@ -782,21 +757,18 @@
         "skipUrlSync": false,
         "sort": 1,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT var_value\nFROM history_configuration\nWHERE var_name = 'EngineFQDN'",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "EngineFQDN",
         "options": [],
@@ -806,21 +778,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT COUNT (host_id)\nFROM v4_5_latest_configuration_hosts\nWHERE host_id IN ($host_id)",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "count_host_id_url",
         "options": [],
@@ -830,21 +799,18 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
       },
       {
-        "allValue": null,
         "current": {},
-        "datasource": "$datasource",
+        "datasource": {
+          "uid": "$datasource"
+        },
         "definition": "SELECT DISTINCT \n    CASE\n        WHEN $count_host_id_url = 1\n            THEN '-general;name=' || host_name\n        ELSE NULL\n    END\nFROM v4_5_latest_configuration_hosts\nWHERE host_id IN ($host_id)",
-        "description": null,
-        "error": null,
         "hide": 2,
         "includeAll": false,
-        "label": null,
         "multi": false,
         "name": "host_name_url",
         "options": [],
@@ -854,7 +820,6 @@
         "skipUrlSync": false,
         "sort": 0,
         "tagValuesQuery": "",
-        "tags": [],
         "tagsQuery": "",
         "type": "query",
         "useTags": false
@@ -878,24 +843,11 @@
       "1h",
       "2h",
       "1d"
-    ],
-    "time_options": [
-      "5m",
-      "15m",
-      "1h",
-      "6h",
-      "12h",
-      "24h",
-      "2d",
-      "7d",
-      "30d"
     ]
   },
   "timezone": "",
   "title": "02 Hosts Uptime Dashboard",
-  "uid": "HostsUptimeDashboard",
-  "variables": {
-    "list": []
-  },
-  "version": 1
+  "weekStart": "",
+  "id": null,
+  "uid": "HostsUptimeDashboard"
 }
